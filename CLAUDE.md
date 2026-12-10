@@ -1,14 +1,22 @@
-# games — 대표의 게임 작업장 (클라우드 세션용)
+# games — 대표의 모바일 게임 작업장 (클라우드 세션용)
+
+목표는 **안드로이드 앱 게임**이다. 웹 기술(HTML/JS)로 만들고 Capacitor로 APK를 만든다. 대표 휴대폰은 안드로이드.
 
 대표는 이 저장소를 휴대폰·노트북의 Claude Code 클라우드 세션에서 연다. 대화는 한국어로, 짧고 쉽게.
 
 ## 구조
 - 게임 하나 = 폴더 하나 (`게임이름/index.html`이 시작 화면). 폴더 이름은 영어 소문자-하이픈 (예: `alice-card`).
 - 새 게임을 만들면 루트 `index.html`의 목록에 한 줄 추가한다.
-- 플레이 주소: https://junhouse12.github.io/games/<폴더>/ (main 브랜치가 GitHub Pages로 바로 공개됨)
+- 게임 폴더에 `app.json`을 둔다: `{"name": "앱 이름", "orientation": "portrait"}` (landscape/any 가능).
+- 빠른 확인(웹): https://junhouse12.github.io/games/<폴더>/ (main에 합쳐진 것만)
+- **APK**: 게임 폴더를 바꿔 push하면 어느 브랜치든 Actions가 자동으로 APK를 만들어 릴리스에 올린다(약 2분).
+  받기: https://github.com/JUNHOUSE12/games/releases/download/<폴더>-latest/<폴더>.apk
+  작업을 push한 뒤 대표에게 이 링크를 주고, 휴대폰에서 받아 설치하면 된다고 알려준다.
+  빌드가 실패하면 고쳐서 다시 push한다.
 
 ## 만드는 방식
-- 빌드 없이 돌아가는 순수 HTML/CSS/JS를 기본으로 한다 (Pages에 그대로 올라가야 함). 라이브러리가 필요하면 CDN.
+- 빌드 없이 돌아가는 순수 HTML/CSS/JS를 기본으로 한다. 게임 엔진(Phaser 등)은 CDN 대신 **파일을 게임 폴더 안에 넣는다**(앱은 인터넷 없이도 켜져야 함).
+- 앱 느낌: 확대·텍스트 선택 막기, 안전 영역(env(safe-area-inset-*)) 지키기, 화면 꽉 차게.
 - **휴대폰 세로 화면 먼저**: 터치 조작, 큰 버튼, 글자 16px 이상, 가로 스크롤 없음.
 - 저장은 localStorage. 서버·로그인 없음.
 - 기존 상업 게임(이름·캐릭터·그림·음악·레벨)을 베끼지 않는다. 장르·메커니즘 참고만.
