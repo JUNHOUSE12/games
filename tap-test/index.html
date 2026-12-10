@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>탭 테스트</title>
+<style>
+  html,body{margin:0;height:100%;background:#14161c;color:#fff;font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+  main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:env(safe-area-inset-top) 20px env(safe-area-inset-bottom)}
+  h1{font-size:22px;font-weight:600;margin:0;color:#9aa3b5}
+  #n{font-size:96px;font-weight:700}
+  #tap{width:200px;height:200px;border-radius:50%;border:0;background:#2f7cf6;color:#fff;font-size:28px;font-weight:700}
+  #tap:active{background:#1f5fd0}
+  #best{font-size:18px;color:#9aa3b5}
+</style>
+</head>
+<body>
+<main>
+  <h1>10초 동안 최대한 많이 누르기</h1>
+  <div id="n">0</div>
+  <button id="tap">시작</button>
+  <div id="best"></div>
+</main>
+<script>
+  const n=document.getElementById('n'), tap=document.getElementById('tap'), best=document.getElementById('best');
+  let count=0, end=0, timer=null;
+  const showBest=()=>{ best.textContent='최고 기록: '+(localStorage.getItem('tapBest')||0); };
+  showBest();
+  tap.addEventListener('pointerdown', e=>{
+    e.preventDefault();
+    if(!timer){
+      if(Date.now()<end+800) return;
+      count=0; end=Date.now()+10000; n.textContent=0;
+      timer=setInterval(()=>{
+        const left=Math.ceil((end-Date.now())/1000);
+        tap.textContent=left>0?left+'초':'';
+        if(left<=0){ clearInterval(timer); timer=null; tap.textContent='다시';
+          if(count>(+localStorage.getItem('tapBest')||0)) localStorage.setItem('tapBest',count);
+          showBest(); }
+      },100);
+      tap.textContent='10초';
+      return;
+    }
+    count++; n.textContent=count;
+  });
+</script>
+</body>
+</html>
